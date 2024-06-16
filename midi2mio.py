@@ -213,30 +213,28 @@ for j, track in enumerate(midi.instruments[:4]):
         end_pos = int(end / beat_duration * 4)
 
         # Fill rest values if there's a gap before the note
-        if i < start_pos:
-            for k in range(i, start_pos):
-                notes[l][k] = u8(255)
-            i = start_pos
+        try:
+            if i < start_pos:
+                for k in range(i, start_pos):
+                    notes[l][k] = u8(255)
+                i = start_pos
 
-        # Write the note value
-        if shifted:
-            i = note_index[l - 1]
+            # Write the note value
+            if shifted:
+                i = note_index[l - 1]
 
-        notes[l][i] = u8(note_value)
+            notes[l][i] = u8(note_value)
 
-        note_index[l] = i
-        i += 1
+            note_index[l] = i
+            i += 1
 
-        # Fill the note duration with 255 (rest) values
-        if i < end_pos:
-            for k in range(i, end_pos):
-                notes[l][k] = u8(255)
-            i = end_pos
-
-print(notes[0][:15])
-print(notes[1][:15])
-print(notes[2][:15])
-print(notes[3][:15])
+            # Fill the note duration with 255 (rest) values
+            if i < end_pos:
+                for k in range(i, end_pos):
+                    notes[l][k] = u8(255)
+                i = end_pos
+        except:
+            pass
 
 instruments = []
 for instrument in midi.instruments:
