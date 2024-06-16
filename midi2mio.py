@@ -8,117 +8,10 @@ if len(sys.argv) != 2:
     print("Usage: midi2mio.py <midi>")
     sys.exit(1)
 
-midi = pretty_midi.PrettyMIDI(sys.argv[1])
-# midi = mido.MidiFile("happierz.mid")
+midi_path = sys.argv[1]
+midi = pretty_midi.PrettyMIDI(midi_path)
 mio = open("z.mio", "rb").read()
 
-time = 0
-
-octaves = [
-    0,
-    0,
-    0,
-    0,
-    24,
-    0,
-    0,
-    12,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    12,
-    12,
-    24,
-    -12,
-    0,
-    36,
-    24,
-    -12,
-]
-volumes = []
-notes = [[0] * 50000, [0] * 50000, [0] * 50000, [0] * 50000]
-note_dex_start = [[], [], [], []]
-note_dex_end = [[], [], [], []]
-instruments = []
-instrument_lookup = [
-    0,
-    19,
-    6,
-    21,
-    73,
-    56,
-    66,
-    75,
-    24,
-    29,
-    105,
-    32,
-    40,
-    12,
-    11,
-    47,
-    111,
-    78,
-    36,
-    87,
-    53,
-    38,
-    80,
-    13,
-    82,
-    127,
-    122,
-    108,
-    55,
-    123,
-    53,
-    54,
-    30,
-    53,
-    85,
-    121,
-    57,
-    126,
-    91,
-    80,
-    80,
-    80,
-    80,
-    80,
-    80,
-    80,
-    80,
-    80,
-]
 octaves = {
     "21": "14",
     "22": "15",
@@ -209,60 +102,143 @@ octaves = {
     "107": "4",
     "108": "5",
 }
-times = [0, 0, 0, 0]
-mid2 = mido.MidiFile(sys.argv[1])
-tempo = None
-for track in mid2.tracks:
-    for msg in track:
-        if msg.type == "set_tempo":
-            tempo = mido.tempo2bpm(msg.tempo)
-            print(tempo)
+
+instrument_lookup = [
+    0,
+    19,
+    6,
+    21,
+    73,
+    56,
+    66,
+    75,
+    24,
+    29,
+    105,
+    32,
+    40,
+    12,
+    11,
+    47,
+    111,
+    78,
+    36,
+    87,
+    53,
+    38,
+    80,
+    13,
+    82,
+    127,
+    122,
+    108,
+    55,
+    123,
+    53,
+    54,
+    30,
+    53,
+    85,
+    121,
+    57,
+    126,
+    91,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+]
 
 
 def u8(data):
     return struct.pack(">B", data)
 
 
-# Iterate over tracks in the MIDI file
+mid2 = mido.MidiFile(midi_path)
+tempo = None
 for track in mid2.tracks:
-    # Iterate over messages in the current track
+    for msg in track:
+        if msg.type == "set_tempo":
+            tempo = mido.tempo2bpm(msg.tempo)
+            break
+    if tempo:
+        break
+
+volumes = []
+for track in mid2.tracks:
     for msg in track:
         if msg.type == "control_change" and msg.control == 7:
-            # Control Change message with control number 7 represents volume
-            if int(msg.value / 20) > 4:
-                volumes.append(u8(4))
-            else:
-                volumes.append(u8(int(msg.value / 20)))
+            volume = min(int(msg.value / 20), 4)
+            volumes.append(u8(volume))
             break
 
+notes = [[254] * 50000 for _ in range(4)]
+beat_duration = 60 / tempo
 
-i = 0
-last = 0
-beat = 60 / tempo
+note_upper = [False, False, False, True]
+note_starts = [[], [], [], []]
+note_index = [0, 0, 0, 0]
 
-i = 0
 for j, track in enumerate(midi.instruments[:4]):
     i = 0
-    l = 0
     for note in track.notes:
-        start = note.start.item()
-        end = note.end.item()
-        if notes[j][i] == 255:
-            continue
+        start = note.start
+        end = note.end
         pitch = note.pitch
-        note = int(octaves[str(pitch)])
-        if l == 0:
-            if int((start) / beat * 4) > -1:
-                for k in range(1, int((start) / beat * 4) + 1):
-                    notes[j][i + k] = u8(255)
-                i += int((start) / beat * 4)
-        notes[j][i] = u8(note)
-        if int((end - start) / beat * 4) > -1:
-            for k in range(1, int((end - start) / beat * 4) + 1):
-                notes[j][i + k] = u8(255)
-            i += int((end - start) / beat * 4)
-        l += 1
+
+        l = j
+
+        shifted = False
+
+        if start in note_starts[j]:
+            if len(midi.instruments[:4]) < 5 and j != 3:
+                shifted = True
+                l += 1
+                note_upper[l] = True
+            else:
+                continue
+        elif note_upper[j]:
+            l += 1
+
+        note_starts[j].append(start)
+
+        note_value = int(octaves.get(str(pitch), "0"))
+
+        # Calculate the start and end positions in the note array
+        start_pos = int(start / beat_duration * 4)
+        end_pos = int(end / beat_duration * 4)
+
+        # Fill rest values if there's a gap before the note
+        if i < start_pos:
+            for k in range(i, start_pos):
+                notes[l][k] = u8(255)
+            i = start_pos
+
+        # Write the note value
+        if shifted:
+            i = note_index[l - 1]
+
+        notes[l][i] = u8(note_value)
+
+        note_index[l] = i
         i += 1
+
+        # Fill the note duration with 255 (rest) values
+        if i < end_pos:
+            for k in range(i, end_pos):
+                notes[l][k] = u8(255)
+            i = end_pos
+
+print(notes[0][:15])
+print(notes[1][:15])
+print(notes[2][:15])
+print(notes[3][:15])
+
+instruments = []
 for instrument in midi.instruments:
     try:
         instruments.append(u8(instrument_lookup.index(instrument.program)))
@@ -271,26 +247,21 @@ for instrument in midi.instruments:
 
 
 def chunks(lst, n):
-    """Yield successive n-sized chunks from lst."""
     for i in range(0, len(lst), n):
         yield lst[i : i + n]
 
 
-with open(sys.argv[1].replace(".mid", "") + ".mio", "wb") as f:
+with open(midi_path.replace(".mid", "") + ".mio", "wb") as f:
     f.write(mio)
-    k = 0
     for track_num, track in enumerate(notes):
         blocks = chunks(track, 32)
-        block_num = 0
-        for block in blocks:
+        for block_num, block in enumerate(blocks):
             if block_num < 24:
                 for position_num, note in enumerate(block):
                     offset = 0x107 + 0x114 * block_num + track_num * 0x20 + position_num
-                    if note != 0:
+                    if note != 254:
                         f.seek(offset)
                         f.write(note)
-                block_num += 1
-                k += 1
     for track_num, volume in enumerate(volumes[:5]):
         for block_num in range(1, 25):
             offset = 0x107 + 0x114 * block_num + 0x100 + track_num
@@ -309,20 +280,17 @@ with open(sys.argv[1].replace(".mid", "") + ".mio", "wb") as f:
         )
     )
     f.seek(28)
-    f.write(sys.argv[1].replace(".mid", "")[:12].encode("utf-8"))
+    f.write(midi_path.replace(".mid", "")[:12].encode("utf-8"))
     f.seek(207)
     f.write(b"midi\x00\x00\x00")
     f.seek(257)
-    tempo = int((tempo - 60) / 10)
+    tempo_byte = int((tempo - 60) / 10)
+    f.write(u8(min(tempo_byte, 16)))
 
-    tempo = min(tempo, 16)
-    f.write(u8(tempo))
-
-
-with open(sys.argv[1].replace(".mid", "") + ".mio", "rb") as f:
+with open(midi_path.replace(".mid", "") + ".mio", "rb") as f:
     read = f.read()
 
-with open(sys.argv[1].replace(".mid", "") + ".mio", "wb") as f:
+with open(midi_path.replace(".mid", "") + ".mio", "wb") as f:
     checkSumOne = 0
     checkSumTwo = 0
 
@@ -332,10 +300,10 @@ with open(sys.argv[1].replace(".mid", "") + ".mio", "wb") as f:
         f.seek(i)
         f.write(u8(0))
 
-with open(sys.argv[1].replace(".mid", "") + ".mio", "rb") as f:
+with open(midi_path.replace(".mid", "") + ".mio", "rb") as f:
     read = f.read()
 
-with open(sys.argv[1].replace(".mid", "") + ".mio", "wb") as f:
+with open(midi_path.replace(".mid", "") + ".mio", "wb") as f:
     f.write(read[:8192])
 
     for i in range(16, 23):
