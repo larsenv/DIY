@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PNG to WarioWare D.I.Y. Comic Converter - png2mio</title>
+    <meta name="description" content="Turn four PNG panels into a WarioWare D.I.Y. comic record (.mio) you can import with the D.I.Y. Editor.">
+    <link rel="canonical" href="https://larsenv.github.io/DIY/png.html">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="theme-color" content="#f44336">
+    <meta name="color-scheme" content="dark">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="WarioWare D.I.Y. Tools">
+    <meta property="og:title" content="PNG to WarioWare D.I.Y. Comic Converter - png2mio">
+    <meta property="og:description" content="Turn four PNG panels into a WarioWare D.I.Y. comic record (.mio) you can import with the D.I.Y. Editor.">
+    <meta property="og:url" content="https://larsenv.github.io/DIY/png.html">
+    <meta property="og:image" content="https://larsenv.github.io/DIY/img/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="PNG to WarioWare D.I.Y. Comic Converter - png2mio">
+    <meta name="twitter:description" content="Turn four PNG panels into a WarioWare D.I.Y. comic record (.mio) you can import with the D.I.Y. Editor.">
+    <meta name="twitter:image" content="https://larsenv.github.io/DIY/img/og.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="preload" href="css/WarioWareMPG.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="stylesheet" href="css/diy.css?v=6">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "applicationCategory": "MultimediaApplication", "description": "Turn four PNG panels into a WarioWare D.I.Y. comic record (.mio) you can import with the D.I.Y. Editor.", "isAccessibleForFree": true, "name": "png2mio", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "operatingSystem": "Any (web browser)", "url": "https://larsenv.github.io/DIY/png.html"}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "How to use png2mio", "step": [{"@type": "HowToStep", "position": 1, "text": "Pick up to four panel images and give the comic a name (12 characters at most)."}, {"@type": "HowToStep", "position": 2, "text": "Press Convert. Each panel is scaled to 192x128 and drawn in black and white."}, {"@type": "HowToStep", "position": 3, "text": "Download the .mio and import it with the WarioWare D.I.Y. Editor."}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "It converts up to four images into the four 192x128 one-bit panels of a WarioWare D.I.Y. comic record, stored as a .mio file."}, "name": "What does png2mio do?"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "Slots you leave empty become blank white panels, so a comic can have one to four panels."}, "name": "What happens to empty slots?"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "No. DoujinSoft rejects any creations made with this tool, so a .mio file from it cannot be uploaded there. Import it into your own game with the editor instead."}, "name": "Can I upload these to DoujinSoft?"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "item": "https://larsenv.github.io/DIY/", "name": "Home", "position": 1}, {"@type": "ListItem", "item": "https://larsenv.github.io/DIY/png.html", "name": "png2mio", "position": 2}]}</script>
+    
+</head>
+<body>
+<header class="top">
+    <a class="brand" href="./">WarioWare D.I.Y. Tools</a>
+    <nav aria-label="Tools">
+        <a href="midi.html">midi2mio</a><a href="bmp.html">bmp4mio</a><a href="png.html" aria-current="page">png2mio</a>
+        <a href="mio-format.html">MIO format</a>
+    </nav>
+</header>
+<main>
+
+<h1 class="wario">png2mio</h1>
+<p class="lead">Turn four panels into a WarioWare D.I.Y. comic. Turn four PNG panels into a WarioWare D.I.Y. comic record (.mio) you can import with the D.I.Y. Editor.</p>
+<p id="error" class="error" role="alert" hidden></p>
+<form id="tool-form" data-tool="png" class="panel">
+    
+    <label>Panel 1 <input type="file" name="panel1" accept="image/*" required></label><label>Panel 2 <input type="file" name="panel2" accept="image/*"></label><label>Panel 3 <input type="file" name="panel3" accept="image/*"></label><label>Panel 4 <input type="file" name="panel4" accept="image/*"></label>
+    <label>Comic name <input type="text" name="name" maxlength="12" placeholder="Up to 12 characters" required></label>
+    
+    <button type="submit">Convert</button>
+    <span id="status" role="status"></span>
+</form>
+<section id="result" class="panel" hidden aria-live="polite"></section>
+<section>
+    <h2>How it works</h2>
+    <ol><li>Pick up to four panel images and give the comic a name (12 characters at most).</li><li>Press Convert. Each panel is scaled to 192x128 and drawn in black and white.</li><li>Download the .mio and import it with the <a href="https://www.romhacking.net/utilities/1008/">WarioWare D.I.Y. Editor</a>.</li></ol>
+</section>
+<section>
+    <h2>Frequently asked questions</h2>
+    
+    <details><summary>What does png2mio do?</summary><p>It converts up to four images into the four 192x128 one-bit panels of a WarioWare D.I.Y. comic record, stored as a .mio file.</p></details>
+    
+    <details><summary>What happens to empty slots?</summary><p>Slots you leave empty become blank white panels, so a comic can have one to four panels.</p></details>
+    
+    <details><summary>Can I upload these to DoujinSoft?</summary><p>No. DoujinSoft rejects any creations made with this tool, so a .mio file from it cannot be uploaded there. Import it into your own game with the editor instead.</p></details>
+    
+</section>
+
+</main>
+<footer>
+    <p>Everything runs in your browser (Python via WebAssembly); your files are never uploaded.
+    Browse and play records on <a href="https://diy.tvc-16.science/">DoujinSoft</a>.
+    Music playback uses the <a href="https://www.npmjs.com/package/wahdio">wahdio</a> sound engine from DoujinSoft.
+    <a href="https://github.com/larsenv/DIY">Source on GitHub</a>.</p>
+</footer>
+<noscript><p class="error">This tool needs JavaScript and WebAssembly.</p></noscript>
+<script type="module" src="js/app.js?v=1"></script>
+</body>
+</html>

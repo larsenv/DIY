@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title }}</title>
+    <meta name="description" content="{{ description }}">
+    <link rel="canonical" href="{{ site }}{{ canonical }}">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="theme-color" content="#f44336">
+    <meta name="color-scheme" content="dark">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="WarioWare D.I.Y. Tools">
+    <meta property="og:title" content="{{ title }}">
+    <meta property="og:description" content="{{ description }}">
+    <meta property="og:url" content="{{ site }}{{ canonical }}">
+    <meta property="og:image" content="{{ site }}/img/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ title }}">
+    <meta name="twitter:description" content="{{ description }}">
+    <meta name="twitter:image" content="{{ site }}/img/og.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="preload" href="css/WarioWareMPG.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="stylesheet" href="css/diy.css?v=6">
+    {% for block in jsonld %}<script type="application/ld+json">{{ block | tojson }}</script>
+    {% endfor %}
+</head>
+<body>
+<header class="top">
+    <a class="brand" href="./">WarioWare D.I.Y. Tools</a>
+    <nav aria-label="Tools">
+        {% for t in tools.values() %}<a href="{{ t.page }}"{% if page == t.page %} aria-current="page"{% endif %}>{{ t.name }}</a>{% endfor %}
+        <a href="mio-format.html"{% if page == 'mio-format.html' %} aria-current="page"{% endif %}>MIO format</a>
+    </nav>
+</header>
+<main>
+{% block content %}{% endblock %}
+</main>
+<footer>
+    <p>Everything runs in your browser (Python via WebAssembly); your files are never uploaded.
+    Browse and play records on <a href="https://diy.tvc-16.science/">DoujinSoft</a>.
+    Music playback uses the <a href="https://www.npmjs.com/package/wahdio">wahdio</a> sound engine from DoujinSoft.
+    <a href="https://github.com/larsenv/DIY">Source on GitHub</a>.</p>
+</footer>
+{% block scripts %}{% endblock %}
+</body>
+</html>

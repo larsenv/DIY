@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="wario">{{ tool.h1 }}</h1>
+<p class="lead">{{ tool.tagline }} {{ tool.description }}</p>
+<p id="error" class="error" role="alert" hidden></p>
+<form id="tool-form" data-tool="{{ key }}" class="panel">
+    {% if key == 'midi' %}
+    <label>MIDI file <input type="file" name="file" accept="{{ tool.accept }}" required></label>
+    {% elif key == 'bmp' %}
+    <label>Image <input type="file" name="file" accept="{{ tool.accept }}" required></label>
+    <label>Cel size
+        <select name="size">
+            <option value="1">16x16</option><option value="2">32x32</option><option value="3">48x48</option>
+            <option value="4">64x64</option><option value="5">192x128 (background)</option>
+        </select>
+    </label>
+    {% else %}
+    {% for n in range(1, 5) %}<label>Panel {{ n }} <input type="file" name="panel{{ n }}" accept="{{ tool.accept }}"{% if n == 1 %} required{% endif %}></label>{% endfor %}
+    <label>Comic name <input type="text" name="name" maxlength="12" placeholder="Up to 12 characters" required></label>
+    {% endif %}
+    <button type="submit">Convert</button>
+    <span id="status" role="status"></span>
+</form>
+<section id="result" class="panel" hidden aria-live="polite"></section>
+<section>
+    <h2>How it works</h2>
+    <ol>{% for s in tool.steps %}<li>{{ s | safe }}</li>{% endfor %}</ol>
+</section>
+<section>
+    <h2>Frequently asked questions</h2>
+    {% for q, a in tool.faq %}
+    <details><summary>{{ q }}</summary><p>{{ a | safe }}</p></details>
+    {% endfor %}
+</section>
+{% endblock %}
+{% block scripts %}<noscript><p class="error">This tool needs JavaScript and WebAssembly.</p></noscript>
+<script type="module" src="js/app.js?v=1"></script>{% endblock %}

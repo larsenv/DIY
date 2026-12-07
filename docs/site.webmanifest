@@ -1,0 +1,11 @@
+{
+    "name": "RiiConnect24 WarioWare D.I.Y. Tools",
+    "short_name": "DIY Tools",
+    "icons": [
+        {"src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png"}
+    ],
+    "theme_color": "#f44336",
+    "background_color": "#222222",
+    "display": "browser",
+    "start_url": "./"
+}

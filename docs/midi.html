@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MIDI to WarioWare D.I.Y. Converter - midi2mio</title>
+    <meta name="description" content="Convert any MIDI file into a WarioWare D.I.Y. music record (.mio) online. Handles melody, bass, chords, drums, tempo and swing, and lets you listen to the result in your browser before you import it.">
+    <link rel="canonical" href="https://larsenv.github.io/DIY/midi.html">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="theme-color" content="#f44336">
+    <meta name="color-scheme" content="dark">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="WarioWare D.I.Y. Tools">
+    <meta property="og:title" content="MIDI to WarioWare D.I.Y. Converter - midi2mio">
+    <meta property="og:description" content="Convert any MIDI file into a WarioWare D.I.Y. music record (.mio) online. Handles melody, bass, chords, drums, tempo and swing, and lets you listen to the result in your browser before you import it.">
+    <meta property="og:url" content="https://larsenv.github.io/DIY/midi.html">
+    <meta property="og:image" content="https://larsenv.github.io/DIY/img/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="MIDI to WarioWare D.I.Y. Converter - midi2mio">
+    <meta name="twitter:description" content="Convert any MIDI file into a WarioWare D.I.Y. music record (.mio) online. Handles melody, bass, chords, drums, tempo and swing, and lets you listen to the result in your browser before you import it.">
+    <meta name="twitter:image" content="https://larsenv.github.io/DIY/img/og.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="preload" href="css/WarioWareMPG.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="stylesheet" href="css/diy.css?v=6">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "applicationCategory": "MultimediaApplication", "description": "Convert any MIDI file into a WarioWare D.I.Y. music record (.mio) online. Handles melody, bass, chords, drums, tempo and swing, and lets you listen to the result in your browser before you import it.", "isAccessibleForFree": true, "name": "midi2mio", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "operatingSystem": "Any (web browser)", "url": "https://larsenv.github.io/DIY/midi.html"}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "How to use midi2mio", "step": [{"@type": "HowToStep", "position": 1, "text": "Pick a .mid, .midi or .kar file, or a tracker module (.mod, .s3m, .xm, .it), up to 10 MB."}, {"@type": "HowToStep", "position": 2, "text": "Press Convert. The tool picks the four most important melodic parts plus the drums."}, {"@type": "HowToStep", "position": 3, "text": "Press Play to hear the record with the real D.I.Y. instruments, then download the .mio."}, {"@type": "HowToStep", "position": 4, "text": "Import the .mio into your game with the WarioWare D.I.Y. Editor."}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "No. The converter is the same Python code that used to run on a server, compiled to WebAssembly with Pyodide and run inside this page. Your files never leave your browser."}, "name": "Is my file uploaded anywhere?"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "midi2mio converts a standard MIDI file into a WarioWare D.I.Y. music record, a .mio file that the WarioWare D.I.Y. editor can import. The record keeps the tempo, up to four melodic voices, a drum track and the dynamics of the original song."}, "name": "What does midi2mio do?"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "A record has four melodic voices of 25 notes each (two octaves plus one note), one four-hit drum track, a tempo between 60 and 220 BPM and at most 24 blocks of two bars (48 bars). Longer songs are split into consecutive parts of 48 bars, each its own record."}, "name": "What are the limits of a D.I.Y. music record?"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "Each General MIDI program is matched to the closest of the 48 D.I.Y. instruments, and notes are folded into that instrument\u0027s own octave range so basses stay low. GM percussion is matched to the best of the eight D.I.Y. drum sets."}, "name": "How are MIDI instruments and drums mapped?"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "A single record cannot hold more than 48 bars, so midi2mio splits longer songs into numbered parts, each marked with the D.I.Y. numbered symbol at the end of its name. Import them one after another and play them in order."}, "name": "What about songs longer than 48 bars?"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Note velocity and the channel volume and expression controllers (CC 7 and CC 11) are combined, so fades and quiet or loud passages carry over. A D.I.Y. record only has four volume steps per voice for every two bars, so changes are averaged per block."}, "name": "Does midi2mio keep the volume of the MIDI?"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Upload a .mod, .s3m, .xm or .it module and it is played through in song order (speed, tempo, pattern jumps and breaks, note volumes), turned into MIDI notes, and then converted like any MIDI file. Samples named after drums, or short one-shots that only play a few pitches, become the drum track; the rest are matched to a General MIDI instrument by name, loop and register."}, "name": "Can I convert tracker music (MOD, S3M, XM, IT)?"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The result page plays the .mio in your browser with the same sound engine and instrument samples that DoujinSoft uses, so what you hear is what the game plays."}, "name": "Can I preview the result?"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "Open the .mio with the WarioWare D.I.Y. Editor and import it into your game data."}, "name": "How do I get the .mio into the game?"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "No. DoujinSoft rejects any creations made with this tool, so a .mio file from it cannot be uploaded there. Import it into your own game with the editor instead."}, "name": "Can I upload these to DoujinSoft?"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "item": "https://larsenv.github.io/DIY/", "name": "Home", "position": 1}, {"@type": "ListItem", "item": "https://larsenv.github.io/DIY/midi.html", "name": "midi2mio", "position": 2}]}</script>
+    
+</head>
+<body>
+<header class="top">
+    <a class="brand" href="./">WarioWare D.I.Y. Tools</a>
+    <nav aria-label="Tools">
+        <a href="midi.html" aria-current="page">midi2mio</a><a href="bmp.html">bmp4mio</a><a href="png.html">png2mio</a>
+        <a href="mio-format.html">MIO format</a>
+    </nav>
+</header>
+<main>
+
+<h1 class="wario">midi2mio</h1>
+<p class="lead">Turn a MIDI file into a WarioWare D.I.Y. music record. Convert any MIDI file into a WarioWare D.I.Y. music record (.mio) online. Handles melody, bass, chords, drums, tempo and swing, and lets you listen to the result in your browser before you import it.</p>
+<p id="error" class="error" role="alert" hidden></p>
+<form id="tool-form" data-tool="midi" class="panel">
+    
+    <label>MIDI file <input type="file" name="file" accept=".mid,.midi,.kar,.smf,.mod,.s3m,.xm,.it,audio/midi" required></label>
+    
+    <button type="submit">Convert</button>
+    <span id="status" role="status"></span>
+</form>
+<section id="result" class="panel" hidden aria-live="polite"></section>
+<section>
+    <h2>How it works</h2>
+    <ol><li>Pick a .mid, .midi or .kar file, or a tracker module (.mod, .s3m, .xm, .it), up to 10 MB.</li><li>Press Convert. The tool picks the four most important melodic parts plus the drums.</li><li>Press Play to hear the record with the real D.I.Y. instruments, then download the .mio.</li><li>Import the .mio into your game with the <a href="https://www.romhacking.net/utilities/1008/">WarioWare D.I.Y. Editor</a>.</li></ol>
+</section>
+<section>
+    <h2>Frequently asked questions</h2>
+    
+    <details><summary>Is my file uploaded anywhere?</summary><p>No. The converter is the same Python code that used to run on a server, compiled to WebAssembly with Pyodide and run inside this page. Your files never leave your browser.</p></details>
+    
+    <details><summary>What does midi2mio do?</summary><p>midi2mio converts a standard MIDI file into a WarioWare D.I.Y. music record, a .mio file that the WarioWare D.I.Y. editor can import. The record keeps the tempo, up to four melodic voices, a drum track and the dynamics of the original song.</p></details>
+    
+    <details><summary>What are the limits of a D.I.Y. music record?</summary><p>A record has four melodic voices of 25 notes each (two octaves plus one note), one four-hit drum track, a tempo between 60 and 220 BPM and at most 24 blocks of two bars (48 bars). Longer songs are split into consecutive parts of 48 bars, each its own record.</p></details>
+    
+    <details><summary>How are MIDI instruments and drums mapped?</summary><p>Each General MIDI program is matched to the closest of the 48 D.I.Y. instruments, and notes are folded into that instrument's own octave range so basses stay low. GM percussion is matched to the best of the eight D.I.Y. drum sets.</p></details>
+    
+    <details><summary>What about songs longer than 48 bars?</summary><p>A single record cannot hold more than 48 bars, so midi2mio splits longer songs into numbered parts, each marked with the D.I.Y. numbered symbol at the end of its name. Import them one after another and play them in order.</p></details>
+    
+    <details><summary>Does midi2mio keep the volume of the MIDI?</summary><p>Yes. Note velocity and the channel volume and expression controllers (CC 7 and CC 11) are combined, so fades and quiet or loud passages carry over. A D.I.Y. record only has four volume steps per voice for every two bars, so changes are averaged per block.</p></details>
+    
+    <details><summary>Can I convert tracker music (MOD, S3M, XM, IT)?</summary><p>Yes. Upload a .mod, .s3m, .xm or .it module and it is played through in song order (speed, tempo, pattern jumps and breaks, note volumes), turned into MIDI notes, and then converted like any MIDI file. Samples named after drums, or short one-shots that only play a few pitches, become the drum track; the rest are matched to a General MIDI instrument by name, loop and register.</p></details>
+    
+    <details><summary>Can I preview the result?</summary><p>Yes. The result page plays the .mio in your browser with the same sound engine and instrument samples that DoujinSoft uses, so what you hear is what the game plays.</p></details>
+    
+    <details><summary>How do I get the .mio into the game?</summary><p>Open the .mio with the <a href="https://www.romhacking.net/utilities/1008/">WarioWare D.I.Y. Editor</a> and import it into your game data.</p></details>
+    
+    <details><summary>Can I upload these to DoujinSoft?</summary><p>No. DoujinSoft rejects any creations made with this tool, so a .mio file from it cannot be uploaded there. Import it into your own game with the editor instead.</p></details>
+    
+</section>
+
+</main>
+<footer>
+    <p>Everything runs in your browser (Python via WebAssembly); your files are never uploaded.
+    Browse and play records on <a href="https://diy.tvc-16.science/">DoujinSoft</a>.
+    Music playback uses the <a href="https://www.npmjs.com/package/wahdio">wahdio</a> sound engine from DoujinSoft.
+    <a href="https://github.com/larsenv/DIY">Source on GitHub</a>.</p>
+</footer>
+<noscript><p class="error">This tool needs JavaScript and WebAssembly.</p></noscript>
+<script type="module" src="js/app.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Image to WarioWare D.I.Y. Sprite Converter - bmp4mio</title>
+    <meta name="description" content="Convert PNG, JPEG, GIF or BMP images into 14-colour WarioWare D.I.Y. cels and backgrounds (16x16 to 192x128) ready to import into a microgame.">
+    <link rel="canonical" href="https://larsenv.github.io/DIY/bmp.html">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="theme-color" content="#f44336">
+    <meta name="color-scheme" content="dark">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="WarioWare D.I.Y. Tools">
+    <meta property="og:title" content="Image to WarioWare D.I.Y. Sprite Converter - bmp4mio">
+    <meta property="og:description" content="Convert PNG, JPEG, GIF or BMP images into 14-colour WarioWare D.I.Y. cels and backgrounds (16x16 to 192x128) ready to import into a microgame.">
+    <meta property="og:url" content="https://larsenv.github.io/DIY/bmp.html">
+    <meta property="og:image" content="https://larsenv.github.io/DIY/img/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Image to WarioWare D.I.Y. Sprite Converter - bmp4mio">
+    <meta name="twitter:description" content="Convert PNG, JPEG, GIF or BMP images into 14-colour WarioWare D.I.Y. cels and backgrounds (16x16 to 192x128) ready to import into a microgame.">
+    <meta name="twitter:image" content="https://larsenv.github.io/DIY/img/og.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="preload" href="css/WarioWareMPG.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="stylesheet" href="css/diy.css?v=6">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "applicationCategory": "MultimediaApplication", "description": "Convert PNG, JPEG, GIF or BMP images into 14-colour WarioWare D.I.Y. cels and backgrounds (16x16 to 192x128) ready to import into a microgame.", "isAccessibleForFree": true, "name": "bmp4mio", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "operatingSystem": "Any (web browser)", "url": "https://larsenv.github.io/DIY/bmp.html"}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "How to use bmp4mio", "step": [{"@type": "HowToStep", "position": 1, "text": "Pick an image and a cel size."}, {"@type": "HowToStep", "position": 2, "text": "Press Convert. The image is fitted and reduced to the 14 D.I.Y. colours."}, {"@type": "HowToStep", "position": 3, "text": "Download the .bmp and import it into a microgame with mioedit."}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "It resizes an image to a WarioWare D.I.Y. cel (16, 32, 48 or 64 pixels square) or a 192x128 background and maps every pixel to the 14-colour D.I.Y. palette. Transparent pixels become the D.I.Y. transparency colour #377E7F."}, "name": "What does bmp4mio do?"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "PNG, JPEG, GIF (first frame), BMP, WebP and TIFF images up to 20 MB."}, "name": "Which file types can I upload?"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "Use mioedit, available from romhacking.net, to import the converted .bmp into a microgame record."}, "name": "How do I import the BMP?"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "item": "https://larsenv.github.io/DIY/", "name": "Home", "position": 1}, {"@type": "ListItem", "item": "https://larsenv.github.io/DIY/bmp.html", "name": "bmp4mio", "position": 2}]}</script>
+    
+</head>
+<body>
+<header class="top">
+    <a class="brand" href="./">WarioWare D.I.Y. Tools</a>
+    <nav aria-label="Tools">
+        <a href="midi.html">midi2mio</a><a href="bmp.html" aria-current="page">bmp4mio</a><a href="png.html">png2mio</a>
+        <a href="mio-format.html">MIO format</a>
+    </nav>
+</header>
+<main>
+
+<h1 class="wario">bmp4mio</h1>
+<p class="lead">Turn any picture into a WarioWare D.I.Y. cel or background. Convert PNG, JPEG, GIF or BMP images into 14-colour WarioWare D.I.Y. cels and backgrounds (16x16 to 192x128) ready to import into a microgame.</p>
+<p id="error" class="error" role="alert" hidden></p>
+<form id="tool-form" data-tool="bmp" class="panel">
+    
+    <label>Image <input type="file" name="file" accept="image/*" required></label>
+    <label>Cel size
+        <select name="size">
+            <option value="1">16x16</option><option value="2">32x32</option><option value="3">48x48</option>
+            <option value="4">64x64</option><option value="5">192x128 (background)</option>
+        </select>
+    </label>
+    
+    <button type="submit">Convert</button>
+    <span id="status" role="status"></span>
+</form>
+<section id="result" class="panel" hidden aria-live="polite"></section>
+<section>
+    <h2>How it works</h2>
+    <ol><li>Pick an image and a cel size.</li><li>Press Convert. The image is fitted and reduced to the 14 D.I.Y. colours.</li><li>Download the .bmp and import it into a microgame with mioedit.</li></ol>
+</section>
+<section>
+    <h2>Frequently asked questions</h2>
+    
+    <details><summary>What does bmp4mio do?</summary><p>It resizes an image to a WarioWare D.I.Y. cel (16, 32, 48 or 64 pixels square) or a 192x128 background and maps every pixel to the 14-colour D.I.Y. palette. Transparent pixels become the D.I.Y. transparency colour #377E7F.</p></details>
+    
+    <details><summary>Which file types can I upload?</summary><p>PNG, JPEG, GIF (first frame), BMP, WebP and TIFF images up to 20 MB.</p></details>
+    
+    <details><summary>How do I import the BMP?</summary><p>Use mioedit, available from <a href="http://romhacking.net/utilities/1011/">romhacking.net</a>, to import the converted .bmp into a microgame record.</p></details>
+    
+</section>
+
+</main>
+<footer>
+    <p>Everything runs in your browser (Python via WebAssembly); your files are never uploaded.
+    Browse and play records on <a href="https://diy.tvc-16.science/">DoujinSoft</a>.
+    Music playback uses the <a href="https://www.npmjs.com/package/wahdio">wahdio</a> sound engine from DoujinSoft.
+    <a href="https://github.com/larsenv/DIY">Source on GitHub</a>.</p>
+</footer>
+<noscript><p class="error">This tool needs JavaScript and WebAssembly.</p></noscript>
+<script type="module" src="js/app.js?v=1"></script>
+</body>
+</html>

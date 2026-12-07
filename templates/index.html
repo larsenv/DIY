@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="wario">RiiConnect24 WarioWare D.I.Y. Tools</h1>
+<p class="lead">Free converters for <strong>WarioWare D.I.Y.</strong> (Nintendo DS and Wii). Turn a MIDI file into a music record, a picture into a microgame cel, or four PNGs into a comic, then import the <code>.mio</code> file with the D.I.Y. editor.</p>
+<ul class="cards">
+    {% for t in tools.values() %}
+    <li><a class="card" href="{{ t.page }}"><span class="wario">{{ t.name }}</span><span>{{ t.tagline }}</span></a></li>
+    {% endfor %}
+</ul>
+<section>
+    <h2>Why use these tools</h2>
+    <ul>
+        <li><strong>Hear it before you import it.</strong> Converted music plays in your browser with the real D.I.Y. instrument samples.</li>
+        <li><strong>Made for the game's limits.</strong> Four voices, drums, 60&ndash;220 BPM and 48 bars: the converter fits your song inside them. See the <a href="mio-format.html">MIO format reference</a>.</li>
+        <li><strong>No account, no install.</strong> Everything runs in your browser: the converters are Python compiled to WebAssembly, so nothing is uploaded. Also check out <a href="https://diy.tvc-16.science/">DoujinSoft</a>, the ultimate WarioWare D.I.Y. site.</li>
+    </ul>
+</section>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="wario">The WarioWare D.I.Y. MIO format</h1>
+<p class="lead">A <code>.mio</code> file is one record of <strong>WarioWare D.I.Y.</strong>: a microgame, a comic or a piece of music. This page lists the limits that the converters on this site fit your files into.</p>
+<table>
+    <caption>MIO record facts</caption>
+    <tbody>{% for k, v in facts %}<tr><th scope="row">{{ k }}</th><td>{{ v }}</td></tr>{% endfor %}</tbody>
+</table>
+<h2>Music record layout</h2>
+<p>Music records are 8192 bytes. Offset <code>0x100</code> is the swing flag, <code>0x101</code> the tempo as (BPM &minus; 60) / 10 and <code>0x102</code> the number of blocks played. Blocks start at <code>0x107</code> and are <code>0x114</code> bytes long: four 32-step voices, four 32-step drum slots, then volume, pan and instrument bytes. A note byte is 0&ndash;24, or <code>0xFF</code> for a rest.</p>
+<p>The header carries two checksums (bytes 16&ndash;23): the sums of bytes 0&ndash;255 and 256&ndash;end with the checksum fields zeroed.</p>
+<p>Try it with <a href="midi.html">midi2mio</a>, <a href="bmp.html">bmp4mio</a> or <a href="png.html">png2mio</a>.</p>
+{% endblock %}
