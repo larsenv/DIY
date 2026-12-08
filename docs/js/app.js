@@ -1,6 +1,6 @@
 // Tool pages: read the picked files, hand them to the Python converters running
 // in a Web Worker (WebAssembly) and show the result right on the page.
-import { load as loadPlayer, play, stop } from "./player.js";
+import { load as loadPlayer, play, stop } from "./preview.js";
 
 const LIMITS = { midi: 10 * 2 ** 20, bmp: 20 * 2 ** 20, png: 10 * 2 ** 20 };
 
