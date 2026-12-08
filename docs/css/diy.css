@@ -15,7 +15,7 @@ body {
     margin: 0;
     min-height: 100vh;
     color: var(--fg);
-    font: 16px/1.6 "Karla", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font: 16px/1.6 "Rodin", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     background: linear-gradient(to bottom, rgba(0, 0, 0, .8) 0%, rgba(0, 0, 0, .55) 5%), url("../img/bg_home_2.jpg") center / cover fixed #222;
 }
 a { color: #ffb4ac; }
@@ -65,3 +65,7 @@ footer { padding-bottom: 2rem; color: var(--muted); font-size: .9rem; }
 [hidden] { display: none !important; }
 .parts { list-style: none; padding: 0; display: grid; gap: .5rem; }
 #status { opacity: .8; }
+
+/* Rodin (from discross.net) for everything that is not set in the WarioWare font */
+@font-face { font-family: "Rodin"; font-weight: 400; font-display: swap; src: url("RodinNTLGPro-DB-Extended.woff2") format("woff2"); }
+@font-face { font-family: "Rodin"; font-weight: 700; font-display: swap; src: url("RodinNTLGPro-B-Extended.woff2") format("woff2"); }

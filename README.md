@@ -81,5 +81,6 @@ Bugs fixed on the way:
 
 ## Credits
 
+The Rodin font (RodinNTLG Pro) is the one used on discross.net; it styles everything that is not set in the WarioWare font.
 Music playback uses wahdio and `ram_slice.bin` from [DoujinSoft](https://github.com/Difegue/DoujinSoft) (GPLv3).
 Licensed under the GPLv3, see `LICENSE`.
