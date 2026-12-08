@@ -63,7 +63,13 @@ th { width: 9rem; white-space: nowrap; }
 footer { padding-bottom: 2rem; color: var(--muted); font-size: .9rem; }
 @media (prefers-reduced-motion: no-preference) { .card, button { transition: background .15s; } }
 [hidden] { display: none !important; }
-.parts { list-style: none; padding: 0; display: grid; gap: .5rem; }
+.parts { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.parts li { display: grid; grid-template-columns: 4.5rem 5.5rem auto auto; gap: .5rem; align-items: center; justify-content: start; }
+.parts li::marker { content: none; }
+.muted { color: var(--muted); }
+#result { justify-items: start; }
+#result h2 { margin-top: 0; }
+@media (max-width: 34rem) { .parts li { grid-template-columns: 1fr 1fr; } .parts li strong, .parts li .muted { align-self: end; } }
 #status { opacity: .8; }
 
 /* Rodin (from discross.net) for everything that is not set in the WarioWare font */

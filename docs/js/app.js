@@ -151,9 +151,11 @@ function renderMidi(res) {
     );
     const list = el("ul", { className: "parts" });
     for (const part of res.parts) {
-      list.append(el("li", {},
-        el("strong", {}, part.name), `, ${part.bars} bars `,
-        playButton(part.mio), " ",
+      // plain "Part N": the circled digit in the record name is not drawn by every font
+      list.append(el("li", { title: part.name },
+        el("strong", {}, `Part ${part.number}`),
+        el("span", { className: "muted" }, `${part.bars} bars`),
+        playButton(part.mio),
         downloadLink(`Download part ${part.number}`, part.mio, part.filename)));
     }
     nodes.push(list, el("p", {}, playAllButton(res.parts)));
