@@ -27,6 +27,7 @@ function call(toolName, args, transfer = []) {
       else entry.resolve(data.result);
     };
     worker.onerror = (event) => {
+      try { if (window.Sentry) window.Sentry.captureMessage("Worker failed: " + (event.message || "unknown"), "error"); } catch (e) {}
       for (const entry of pending.values()) entry.reject(new Error(event.message || "worker failed"));
       pending.clear();
       worker = null;

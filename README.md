@@ -79,6 +79,17 @@ Bugs fixed on the way:
   WebAssembly memory (the server allowed 80).
 - All asset links are relative, so the site works from a sub-path such as `github.io/DIY/`.
 
+## Error reporting
+
+The pages report script errors and a failed conversion worker to Sentry, so a problem on someone's device does not go unnoticed.
+`docs/js/sentry.js` loads `docs/js/sentry.browser.min.js` (Sentry's browser SDK, kept here so the pages need no third party script)
+and starts it with the DSN from `<meta name="sentry-dsn">` in `templates/base.html`.
+
+It is written not to get in the way: it feature-tests the browser first (one too old for the SDK skips it), a missing or blocked SDK
+file is silent, and nothing it does can throw into the page. It sends nothing when the browser sends Do Not Track or Global Privacy
+Control, no personal data (`sendDefaultPii` is off), no performance traces, and only errors from this site's own files. Your MIDI,
+bitmap and PNG files are converted in your browser and never leave it; they are not part of a report.
+
 ## Credits
 
 The Rodin font (RodinNTLG Pro) is the one used on discross.net; it styles everything that is not set in the WarioWare font.
